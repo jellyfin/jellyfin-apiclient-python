@@ -20,6 +20,15 @@ LOG = logging.getLogger('JELLYFIN.' + __name__)
 ##################################################################################################
 
 
+def websocket_url(server):
+    """The server's websocket address: only the scheme changes."""
+    if server.startswith('https'):
+        server = 'wss' + server[len('https'):]
+    elif server.startswith('http'):
+        server = 'ws' + server[len('http'):]
+    return "%s/socket" % server
+
+
 class WSClient(threading.Thread):
     multi_client = False
     global_wsc = None
@@ -48,9 +57,7 @@ class WSClient(threading.Thread):
 
     def run(self):
 
-        server = self.client.config.data['auth.server']
-        server = server.replace('https', "wss") if server.startswith('https') else server.replace('http', "ws")
-        wsc_url = "%s/socket" % server
+        wsc_url = websocket_url(self.client.config.data['auth.server'])
         verify = tls_verify(self.client.config.data)
 
         LOG.info("Websocket url: %s", wsc_url)
@@ -91,7 +98,7 @@ class WSClient(threading.Thread):
             self.global_wsc = self.wsc
 
         while not self.stop and not self.global_stop:
-            if server.startswith('wss'):
+            if wsc_url.startswith('wss'):
                 if not verify:
                     # https://stackoverflow.com/questions/48740053/
                     self.wsc.run_forever(
