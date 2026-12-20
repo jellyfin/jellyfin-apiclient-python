@@ -11,7 +11,7 @@ Python client for the Jellyfin media server API. Originally extracted from Jelly
 Tests and linting are driven by `tox`:
 
 - `tox -elint` — ruff lint over `jellyfin_apiclient_python` and `tests`.
-- `tox -epy39` (or any of `py38,py39,py310,py311,py312`) — run the pytest suite under that interpreter.
+- `tox -epy310` (or any of `py310,py311,py312,py313`) — run the pytest suite under that interpreter.
 - `tox -elint,py311` — chain envs.
 - `pytest tests/test_api.py::test_jellyfin_url_handles_trailing_slash` — run a single test (inside an env or with pytest installed directly). Anything after `--` in `tox -epy311 -- ...` is forwarded to pytest.
 
@@ -69,4 +69,4 @@ Incoming `MessageId`s are deduped in `self.message_ids`. `ForceKeepAlive` messag
 - **Backward compatibility is a hard rule** for `api.py` — see README's "Contributing" section. Add new parameters with defaults; don't rename or remove existing ones. Document additions in README's "Changes from Jellyfin Kodi" list.
 - **Logging** uses two logger names inconsistently: `'Jellyfin'` (root, in `__init__.py`/`http.py`/`credentials.py`) and `'JELLYFIN.<module>'` (everywhere else). Follow the surrounding file rather than unifying.
 - **Callbacks** are the primary out-of-band signal. `client.callback(event, data)` is invoked for `ServerOnline`, `ServerUnreachable`, `AccessRestricted`, `Unauthorized`, `WebSocketConnect`/`Disconnect`/`Error`, and every websocket message type. Default is a no-op; consumers override.
-- **Python 3.6+** per `pyproject.toml`, but the tox/CI matrix is 3.8–3.12. f-strings and `from __future__` are fine; avoid 3.10-only syntax (match statements, `X | Y` unions in runtime contexts).
+- **Python 3.6+** per `pyproject.toml`, but the tox/CI matrix is 3.10–3.13 (GitHub's Ubuntu 26.04 runners have no 3.8 or 3.9). f-strings and `from __future__` are fine; avoid 3.10-only syntax (match statements, `X | Y` unions in runtime contexts).

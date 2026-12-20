@@ -94,7 +94,7 @@ For details on what the individual API calls do or how to do a certain task, you
 The test suite is run via `tox`, and you can install it from PyPi.
 
  - To run the linter: `tox -elint`
- - To run the test suite, for Python 3.9: `tox -epy39`
+ - To run the test suite, for Python 3.10: `tox -epy310`
  - You can run multiple environments, if you wish: `tox -elint,py311`
 
 ## Changes from Jellyfin Kodi
